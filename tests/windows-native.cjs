@@ -188,10 +188,11 @@ app.whenReady().then(async()=>{
       const loaded=new Promise(resolve=>win.webContents.once('did-finish-load',resolve));win.webContents.reload();await loaded;
       await until(()=>!!heldFonts,'withheld startup fonts');
       assert.equal(await evaluate('fontLibraryLoaded'),false);
+      const choiceVersion=await evaluate('fontChoiceVersion');
       await evaluate("$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
       await delay(100);assert.equal(await evaluate('fontLibraryLoaded'),false);
       originalSend('kajron-event',heldFonts);
-      await until(async()=>await evaluate('fontLibraryLoaded&&state.font')===customFont,'saved design after delayed font load');
+      await until(async()=>await evaluate('fontLibraryLoaded&&state.font')===customFont&&await evaluate('fontChoiceVersion')>choiceVersion,'saved design after delayed font load');
     }finally{win.webContents.send=originalSend;}
   });
   await check('legacy designs without a recorded font preserve the current font',async()=>{
