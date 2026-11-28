@@ -202,7 +202,7 @@ function updateGraphicTools(rebuild=false){
     const el=$('graphic-'+key);if(el.type==='checkbox')el.checked=layer[key];else el.value=layer[key];el.disabled=state.textOnly;
   }
 }
-const designKeys=['labelEnabled','label','labelUppercase','labelShape','fontSize','bold','uppercase','barHeight','textColor','barColor','accentColor','labelColor','opacity','radius','accentLine','barStyle','textOnly','textX','textY','textWidth','textHeight','graphics'];
+const designKeys=['labelEnabled','label','labelUppercase','labelShape','font','fontSize','bold','uppercase','barHeight','textColor','barColor','accentColor','labelColor','opacity','radius','accentLine','barStyle','textOnly','textX','textY','textWidth','textHeight','graphics'];
 let savedDesigns=[];
 function loadSavedDesigns(){try{const values=JSON.parse(localStorage.getItem('kajron-atomic-designs-v1'));if(Array.isArray(values))savedDesigns=values.slice(0,12).filter(a=>a&&typeof a.name==='string'&&a.settings).map(a=>({name:a.name.slice(0,80),settings:a.settings}));}catch{}}
 function refreshSavedDesigns(){
@@ -232,14 +232,22 @@ function initDesignTools(){
   $('save-design').addEventListener('click',()=>{
     if(savedDesigns.length>=12){toast('Najviše 12 sačuvanih izgleda.');return;}
     const input=$('design-name'),name=input.value.trim();if(!name){input.focus();return;}
-    const settings=Object.fromEntries(designKeys.map(k=>[k,structuredClone(state[k])]));
+    const snapshot=settingsForStorage(state);
+    const settings=Object.fromEntries(designKeys.map(k=>[k,structuredClone(snapshot[k])]));
     const next=[...savedDesigns,{name:name.slice(0,80),settings}];
     try{localStorage.setItem('kajron-atomic-designs-v1',JSON.stringify(next));savedDesigns=next;refreshSavedDesigns();input.value='';toast('Izgled je sačuvan.');}catch{toast('Čuvanje izgleda nije uspelo.');}
   });
   $('saved-designs').addEventListener('change',async event=>{
     const item=savedDesigns[Number(event.target.value)];if(event.target.value===''||!item)return;
     const settings=Object.fromEntries(designKeys.filter(k=>item.settings[k]!==undefined).map(k=>[k,structuredClone(item.settings[k])]));
-    try{await graphicsReady;await ensureGraphicImages(settings.graphics);state=sanitize({...state,...settings,preset:'custom'});updateUI(true);persist();updateGraphicTools(true);refreshExportAction();}catch(e){toast(e.message);}
+    try{
+      await Promise.all([graphicsReady,fontsReady]);await fontInstallQueue;
+      await ensureGraphicImages(settings.graphics);
+      const missingFont=/^AtomicFont_/.test(settings.font||'')&&!enums.font.includes(settings.font);
+      noteFontChoice();
+      state=sanitize({...state,...settings,preset:'custom'});updateUI(true);persist();updateGraphicTools(true);refreshExportAction();
+      if(missingFont)toast('Dodaj font sačuvanog izgleda; privremeno je izabran Arial.');
+    }catch(e){toast(e.message);}
   });
   $('delete-design').addEventListener('click',()=>{
     const value=$('saved-designs').value;if(value==='')return;

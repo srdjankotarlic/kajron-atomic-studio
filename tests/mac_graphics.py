@@ -56,7 +56,12 @@ $('save-project').click();await until(()=>$('toast').textContent.includes('proje
 state=sanitize({...state,text:'temporary',graphics:[]});updateUI(true);$('import-project').click();
 await until(()=>state.text==='Mac client ČĆŽŠĐ'&&state.graphics.length===2,'project reload with embedded images');
 check(state.graphics.length===2,'native embedded project save/open');
+const designFont=state.font;
 $('design-name').value='Mac Client Design';$('save-design').click();check(savedDesigns.length>0,'saved user design');
+state=sanitize({...state,font:'Georgia',graphics:[]});updateUI(true);
+$('saved-designs').value=String(savedDesigns.length-1);$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}));
+await until(()=>state.font===designFont&&state.graphics.length===2,'saved design restores imported font');
+check(state.font===designFont,'saved design restores imported font after choosing another font');
 $('export').click();await until(()=>!exporting,'graphics MOV export');check(!$('export-result').hidden,'native MOV with artwork exported');
 $('text-only-primary').click();updateUI(true);paintPreview(0);
 check(state.textOnly&&state.graphics.length===2,'text-only retains but hides artwork');

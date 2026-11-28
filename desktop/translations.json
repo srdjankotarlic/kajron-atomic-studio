@@ -304,5 +304,6 @@
   "Najviše 12 sačuvanih izgleda.": "Maximum 12 saved designs.",
   "Izgled je sačuvan.": "Design saved.",
   "Čuvanje izgleda nije uspelo.": "The design could not be saved.",
-  "Slike možeš da prevlačiš direktno u pregledu.": "Drag images directly in the preview."
+  "Slike možeš da prevlačiš direktno u pregledu.": "Drag images directly in the preview.",
+  "Dodaj font sačuvanog izgleda; privremeno je izabran Arial.": "Import the saved design’s font; Arial is selected temporarily."
 }

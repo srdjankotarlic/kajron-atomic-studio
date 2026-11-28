@@ -173,9 +173,10 @@ app.whenReady().then(async()=>{
     await evaluate('graphicsReady');
     assert.equal(await evaluate('state.graphics.length'),2);
     assert.equal(await evaluate('savedDesigns[0].name'),'Client Brand');
-    await evaluate("state.text='Keep this user text';applyDesign('news');$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
+    await evaluate("state.text='Keep this user text';applyDesign('news');state=sanitize({...state,font:'Georgia'});updateUI(true);$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
     await until(async()=>await evaluate('state.graphics.length')===2,'saved design restore');
     assert.equal(await evaluate('state.text'),'Keep this user text');
+    assert.equal(await evaluate('state.font'),customFont,'saved design must restore its imported font');
   });
   await check('text-only mode hides all retained images and exports fully transparent empty regions',async()=>{
     await evaluate("$('text-only-primary').click();state=sanitize({...state,text:'Only text',font:'Arial',radius:0,textX:0,textY:0,textWidth:100,textHeight:100});playing=false;updateUI(true);paintPreview(0)");
