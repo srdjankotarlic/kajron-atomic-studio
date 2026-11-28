@@ -1,4 +1,46 @@
-# Validation — 2.0.0
+# Validation — 2.0.1 (2026-11-28)
+
+The new saved-design font regression was reproduced in the unmodified 2.0.0 Mac
+app: selecting another font and restoring the design did not restore its font.
+The same native test passes with 2.0.1. Saved layouts now record their font,
+wait for the font library, and report a missing imported font with Arial fallback.
+Legacy layouts without a font remain supported and retain the current font.
+
+Current checks:
+
+- All 12 unit regressions pass.
+- Native Mac suite passes: real WKWebView, Swift IPC, font/image storage,
+  15 designs, four image input formats, embedded-image project save/open,
+  saved design font restoration after choosing Georgia, graphics MOV export,
+  text-only MOV export and restart persistence. Picker answers are automated.
+- Independent MOV decoding matches the Mac preview within one color level for
+  graphics and exactly for text only. All 64000 fixture pixels match exactly in
+  four MOV PNG alpha/quality combinations.
+- The six-format Mac encoder matrix passes (MP4, WebM, PNG MOV, ProRes MOV,
+  text-only WebM and text-only MOV), including alpha, dimensions and duration.
+- An additional Mac QA profile uses the original native file pickers: SVG import
+  through NSOpenPanel succeeded and a MOV was saved through NSSavePanel.
+- Passed: [Windows 2.0.1 native verification](https://github.com/srdjankotarlic/kajron-atomic-studio/actions/runs/46160737499).
+- [Unmodified 2.0.0 baseline Windows verification](https://github.com/srdjankotarlic/kajron-atomic-studio/actions/runs/46160098417).
+
+All 21 native Windows checks passed. Ten complete Windows videos were independently
+decoded without errors, including all six standard cases and the graphics/label
+fixtures. The manually saved Mac MOV and both native Mac fixture videos were
+also decoded completely.
+
+The expanded Windows suite includes delayed startup font loading while choosing
+an existing design, restoring an older design without a font, and a missing-font
+notice. It also checks actual dragging, graphics/label/preview pixel comparisons,
+six exports, projects, font import, saved designs, cancellation, overwrite,
+invalid inputs, minimum window size and installer/reinstaller/uninstaller file
+preservation. The existing verified Electron runtime and encoder are reused;
+the release records their provenance and checksums.
+
+No private user text, graphics, projects or font files are bundled. Tests cover
+supported workflows and fixtures, not every possible device or third-party font.
+Platform and signing limits are unchanged and documented in the README.
+
+## Previous verification — 2.0.0
 
 ## Native graphics and video checks
 

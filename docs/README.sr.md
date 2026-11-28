@@ -73,7 +73,9 @@ Dostupno je **15 izgleda**: Samo tekst, Studio, Uživo, Vesti, Najnovije, Sport,
 Biznis, Zaobljeni, Staklo, Okvir, Preliv, Dijagonala, Dvostruka linija, Neon i
 Minimal. Boje, oblik trake i oblik oznake menjaš u panelu **Izgled**. Tekst oznake
 („Uživo”, „LIVE” ili bilo koji drugi) i velika/mala slova možeš sam da odrediš.
-**Sačuvaj moj izgled** čuva do 12 ličnih izgleda bez promene sadržaja kajrona.
+**Sačuvaj moj izgled** čuva do 12 ličnih izgleda, uključujući izabrani font, bez
+promene sadržaja kajrona. Lične izglede napravljene pre verzije 2.0.1 jednom
+ponovo sačuvaj da zabeleže i font.
 
 Istaknuto dugme **Samo tekst · bez grafike** sakriva sve slike i pozadine, uz
 potpunu providnost. Postavke slika ostaju sačuvane za povratak u grafički režim.

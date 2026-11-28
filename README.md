@@ -96,7 +96,9 @@ text area independently of the images.
 The 15 designs include text only, Studio, Live, News, Breaking, Sports, Business,
 Rounded, Glass, Outline, Gradient, Diagonal, Double stripe, Neon and Minimal.
 Edit colors and shapes under **Style**, and edit the leading label in **Text**.
-Use **Save my design** to reuse your layout without replacing the ticker text.
+Use **Save my design** to reuse your layout and chosen font without replacing the
+ticker text. Designs saved before 2.0.1 remain usable; save them again once to
+record their font.
 The prominent **Text only · no graphics** switch hides every artwork layer while
 keeping its settings, and exports only letters over transparent pixels.
 
