@@ -178,6 +178,35 @@ app.whenReady().then(async()=>{
     assert.equal(await evaluate('state.text'),'Keep this user text');
     assert.equal(await evaluate('state.font'),customFont,'saved design must restore its imported font');
   });
+  await check('saved design waits for a slow font library during renderer startup',async()=>{
+    const originalSend=win.webContents.send.bind(win.webContents);let heldFonts;
+    win.webContents.send=(channel,...args)=>{
+      if(channel==='kajron-event'&&args[0]?.type==='fontsLoaded'){heldFonts=args[0];return;}
+      originalSend(channel,...args);
+    };
+    try{
+      const loaded=new Promise(resolve=>win.webContents.once('did-finish-load',resolve));win.webContents.reload();await loaded;
+      await until(()=>!!heldFonts,'withheld startup fonts');
+      assert.equal(await evaluate('fontLibraryLoaded'),false);
+      await evaluate("$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
+      await delay(100);assert.equal(await evaluate('fontLibraryLoaded'),false);
+      originalSend('kajron-event',heldFonts);
+      await until(async()=>await evaluate('fontLibraryLoaded&&state.font')===customFont,'saved design after delayed font load');
+    }finally{win.webContents.send=originalSend;}
+  });
+  await check('legacy designs without a recorded font preserve the current font',async()=>{
+    await evaluate("delete savedDesigns[0].settings.font;state=sanitize({...state,font:'Georgia',graphics:[]});updateUI(true);$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
+    await until(async()=>await evaluate('state.graphics.length')===2,'legacy saved design');
+    assert.equal(await evaluate('state.font'),'Georgia');
+    await evaluate(`savedDesigns[0].settings.font=${JSON.stringify(customFont)}`);
+  });
+  await check('a saved design with a missing imported font shows a clear Arial fallback',async()=>{
+    await evaluate("savedDesigns[0].settings.font='AtomicFont_'+'0'.repeat(64);state=sanitize({...state,font:'Georgia',graphics:[]});updateUI(true);$('saved-designs').value='0';$('saved-designs').dispatchEvent(new Event('change',{bubbles:true}))");
+    await until(async()=>await evaluate('state.graphics.length')===2,'missing design font');
+    assert.equal(await evaluate('state.font'),'Arial');
+    assert.match(await evaluate("$('toast').textContent"),/Arial/);
+    await evaluate(`savedDesigns[0].settings.font=${JSON.stringify(customFont)}`);
+  });
   await check('text-only mode hides all retained images and exports fully transparent empty regions',async()=>{
     await evaluate("$('text-only-primary').click();state=sanitize({...state,text:'Only text',font:'Arial',radius:0,textX:0,textY:0,textWidth:100,textHeight:100});playing=false;updateUI(true);paintPreview(0)");
     assert.equal(await evaluate('state.graphics.length'),2);
