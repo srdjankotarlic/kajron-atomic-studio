@@ -2,9 +2,9 @@
 
 **Offline OBS ticker, chyron and lower third video generator for Windows and macOS.**
 
-**[Get the installers / Preuzmi · $1 once](https://srdjankotarlic.github.io/protimer/download/)** · [Already paid? / Već si platio?](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
+**[Get the installers / Preuzmi](https://srdjankotarlic.github.io/protimer/download/)** · [Already paid? / Već si platio?](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
 
-Pay $1 once through GitHub Sponsors to get Kajron Atomic Studio, ProTimer and PPTBridge SK. Use a personal GitHub account and accept the invitation with that same account.
+See the download page for current access. During the offer, pay $1 once through GitHub Sponsors to get Kajron Atomic Studio, ProTimer and PPTBridge SK. Use a personal GitHub account and accept the invitation with that same account.
 
 [English](README.md) · [Srpski](docs/README.sr.md)
 
@@ -19,14 +19,14 @@ your ticker text.
 
 ## Download and install
 
-After accepting the invitation, choose a file from the [private Kajron installer release](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1).
+Open the [official download page](https://srdjankotarlic.github.io/protimer/download/) and follow the current instructions for Kajron Studio.
 GitHub's green **Code** button downloads source code, not an installer.
 
 | System | Download | Installation |
 | --- | --- | --- |
-| Windows 10/11, 64-bit Intel/AMD | [**Download Windows installer (.exe)**](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Run the installer. Desktop and Start shortcuts are created for your user. |
-| Windows portable | [Download portable ZIP](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Extract the **entire** folder and run `Kajron Atomic Studio.exe`. Keep all files together. |
-| macOS 13+, Apple Silicon | [**Download Mac app (.zip)**](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Extract the app and move it to Applications. Intel Macs are not supported by this build. |
+| Windows 10/11, 64-bit Intel/AMD | [**Download Windows installer (.exe)**](https://srdjankotarlic.github.io/protimer/download/) | Run the installer. Desktop and Start shortcuts are created for your user. |
+| Windows portable | [Download portable ZIP](https://srdjankotarlic.github.io/protimer/download/) | Extract the **entire** folder and run `Kajron Atomic Studio.exe`. Keep all files together. |
+| macOS 13+, Apple Silicon | [**Download Mac app (.zip)**](https://srdjankotarlic.github.io/protimer/download/) | Extract the app and move it to Applications. Intel Macs are not supported by this build. |
 
 The video encoder is included; users do not need to install FFmpeg, Node or Python.
 The Windows installer is unsigned. The Mac build is ad-hoc signed and is not

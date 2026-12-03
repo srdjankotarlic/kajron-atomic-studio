@@ -2,9 +2,9 @@
 
 **Lokalna desktop aplikacija za video-kajrone, pokretne vesti i natpise za OBS.**
 
-**[Preuzmi paket · 1 USD jednokratno](https://srdjankotarlic.github.io/protimer/download/)** · [Već si platio? Otvori instalere](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
+**[Preuzmi instalere](https://srdjankotarlic.github.io/protimer/download/)** · [Već si platio? Otvori instalere](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
 
-Jedna uplata od 1 USD preko GitHub Sponsors otključava Kajron Atomic Studio, ProTimer i PPTBridge SK. Plati sa ličnog GitHub naloga i prihvati pozivnicu sa istog naloga.
+Na stranici za preuzimanje vidiš trenutne uslove. Dok traje ponuda, jedna uplata od 1 USD preko GitHub Sponsors otključava Kajron Atomic Studio, ProTimer i PPTBridge SK. Plati sa ličnog GitHub naloga i prihvati pozivnicu sa istog naloga.
 
 [English](../README.md) · **Srpski**
 
@@ -17,14 +17,14 @@ U jednom paketu su **engleski i srpski interfejs**. Na vrhu prozora izaberi
 
 ## Preuzimanje i instalacija
 
-Kad prihvatiš pozivnicu, izaberi fajl iz [privatnog izdanja Kajron instalera](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1).
+Otvori [zvaničnu stranicu za preuzimanje](https://srdjankotarlic.github.io/protimer/download/) i prati uputstvo za Kajron Studio.
 Zeleno GitHub dugme **Code** preuzima izvorni kod, a ne instalacioni program.
 
 | Računar | Fajl | Instalacija |
 | --- | --- | --- |
-| Windows 10/11, 64-bit Intel/AMD | [**Preuzmi za Windows (.exe)**](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Pokreni instalater. Pravi prečice na Desktopu i u Start meniju. Ne traži administratorska prava. |
-| Windows bez instalacije | [Portable ZIP](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Raspakuj **ceo** folder i pokreni `Kajron Atomic Studio.exe`. Prenosi sve njegove fajlove zajedno. |
-| Mac sa Apple Silicon procesorom, macOS 13+ | [**Preuzmi za Mac (.zip)**](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1) | Raspakuj aplikaciju i premesti je u Applications. Ovaj paket nije za Intel Mac. |
+| Windows 10/11, 64-bit Intel/AMD | [**Preuzmi za Windows (.exe)**](https://srdjankotarlic.github.io/protimer/download/) | Pokreni instalater. Pravi prečice na Desktopu i u Start meniju. Ne traži administratorska prava. |
+| Windows bez instalacije | [Portable ZIP](https://srdjankotarlic.github.io/protimer/download/) | Raspakuj **ceo** folder i pokreni `Kajron Atomic Studio.exe`. Prenosi sve njegove fajlove zajedno. |
+| Mac sa Apple Silicon procesorom, macOS 13+ | [**Preuzmi za Mac (.zip)**](https://srdjankotarlic.github.io/protimer/download/) | Raspakuj aplikaciju i premesti je u Applications. Ovaj paket nije za Intel Mac. |
 
 Video-pogon je uključen. Korisniku nisu potrebni FFmpeg, Node, Python niti druge
 alatke za izgradnju. Windows instalater nema izdavački digitalni potpis. Mac ima
