@@ -32,7 +32,7 @@ window.desktopEvent = (event) => {
     graphicsQueue = graphicsQueue.then(async () => {
       await Promise.all([fontsReady,graphicsReady]);await fontInstallQueue;
       const parsed = event.project;
-      if (!['Kajron Studio', 'Kajron Atomic Studio'].includes(parsed.app) || ![1,2].includes(parsed.version) || typeof parsed.settings?.text !== 'string') throw new Error('Izaberi ispravan Kajron Atomic Studio JSON projekat.');
+      if (!['Kajron Studio', 'Kajron Atomic Studio', 'Kyron Studio'].includes(parsed.app) || ![1,2].includes(parsed.version) || typeof parsed.settings?.text !== 'string') throw new Error('Izaberi ispravan Kyron Studio JSON projekat.');
       const next = sanitize(parsed.settings);
       const assets=parsed.graphicAssets || [];
       if(!Array.isArray(assets)||assets.length>12)throw new Error('Slika nije ispravna.');
@@ -42,7 +42,7 @@ window.desktopEvent = (event) => {
       const missingFont = /^AtomicFont_/.test(parsed.settings.font || '') && !enums.font.includes(parsed.settings.font);
       state = next; playTime = 0; updateUI(true); persist(); updateGraphicTools(true);refreshExportAction();
       toast(missingFont ? 'Projekat je učitan. Dodaj njegov TTF/OTF font na ovom računaru; privremeno je izabran Arial.' : 'Projekat je učitan.');
-    }).catch(error=>toast(error.message || 'Izaberi ispravan Kajron Atomic Studio JSON projekat.'));
+    }).catch(error=>toast(error.message || 'Izaberi ispravan Kyron Studio JSON projekat.'));
   }
 };
 async function encodeBase64(bytes) {
@@ -84,7 +84,7 @@ $('save-project').addEventListener('click', async () => {
     await graphicsReady;await graphicsQueue;
     const ids=[...new Set(state.graphics.map(a=>a.asset))];
     const graphicAssets=ids.map(id=>{const a=windowGraphicAsset(id);return {id:a.id,name:a.name,data:a.data};});
-    const contents=JSON.stringify({app:'Kajron Atomic Studio',version:2,settings:settingsForStorage(state),graphicAssets},null,2);
+    const contents=JSON.stringify({app:'Kyron Studio',version:2,settings:settingsForStorage(state),graphicAssets},null,2);
     if(new TextEncoder().encode(contents).length>64000000)throw new Error('Projekat je prevelik.');
     native({action:'saveProject',contents});
   }catch(error){toast(error.message);}

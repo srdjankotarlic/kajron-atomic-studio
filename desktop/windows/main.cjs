@@ -7,6 +7,8 @@ const { randomUUID, createHash } = require('node:crypto');
 const {readGraphics,storeGraphics} = require('./graphics.cjs');
 const { validateExport, renderExport } = require('./exporter.cjs');
 
+app.setPath('userData', path.join(app.getPath('appData'), 'Kajron Atomic Studio'));
+
 const translations = require('./translations.json');
 let language = 'en';
 const L = text => language === 'en' ? (translations[text] || text) : text;
@@ -46,7 +48,7 @@ async function exportVideo(message) {
 }
 async function saveProject(message) {
   if (typeof message.contents !== 'string' || Buffer.byteLength(message.contents) > 64000000) return;
-  const result = await dialog.showSaveDialog(win, { title: L('Sačuvaj projekat'), defaultPath: path.join(app.getPath('desktop'), 'kajron-projekat.json'), filters: [{ name: L('Kajron Atomic Studio projekat'), extensions: ['json'] }] });
+  const result = await dialog.showSaveDialog(win, { title: L('Sačuvaj projekat'), defaultPath: path.join(app.getPath('desktop'), 'kajron-projekat.json'), filters: [{ name: L('Kyron Studio projekat'), extensions: ['json'] }] });
   if (result.canceled || !result.filePath) return;
   const staging = `${result.filePath}.${randomUUID()}.tmp`;
   try {
@@ -56,7 +58,7 @@ async function saveProject(message) {
   } finally { await fs.rm(staging, { force: true }).catch(() => {}); }
 }
 async function loadProject() {
-  const picked = await dialog.showOpenDialog(win, { title: L('Otvori projekat'), filters: [{ name: L('Kajron Atomic Studio projekat'), extensions: ['json'] }], properties: ['openFile'] });
+  const picked = await dialog.showOpenDialog(win, { title: L('Otvori projekat'), filters: [{ name: L('Kyron Studio projekat'), extensions: ['json'] }], properties: ['openFile'] });
   if (picked.canceled || !picked.filePaths[0]) return;
   if ((await fs.stat(picked.filePaths[0])).size > 64000000) throw new Error(L('Projekat je prevelik.'));
   send({ type: 'projectLoaded', project: JSON.parse(await fs.readFile(picked.filePaths[0], 'utf8')) });
@@ -80,7 +82,7 @@ function validFontHeader(data) {
   return data.length >= 12 && ['00010000','4f54544f','74727565','774f4646','774f4632'].includes(data.subarray(0,4).toString('hex'));
 }
 async function importFonts() {
-  const picked = await dialog.showOpenDialog(win, { title: L('Dodaj fontove u Kajron Atomic Studio'), filters: [{ name: L('Fontovi (TTF / OTF / WOFF / WOFF2)'), extensions: ['ttf','otf','woff','woff2'] }], properties: ['openFile','multiSelections'] });
+  const picked = await dialog.showOpenDialog(win, { title: L('Dodaj fontove u Kyron Studio'), filters: [{ name: L('Fontovi (TTF / OTF / WOFF / WOFF2)'), extensions: ['ttf','otf','woff','woff2'] }], properties: ['openFile','multiSelections'] });
   if (picked.canceled) return;
   const folder = path.join(app.getPath('userData'),'fonts');
   await fs.mkdir(folder,{recursive:true});
@@ -130,7 +132,7 @@ async function importGraphics(message) {
 }
 function createWindow() {
   win = new BrowserWindow({
-    width: 1340, height: 1000, minWidth: 960, minHeight: 700, title: 'Kajron Atomic Studio',
+    width: 1340, height: 1000, minWidth: 960, minHeight: 700, title: 'Kyron Studio',
     backgroundColor: '#111315', icon: path.join(__dirname, 'icon.ico'), show: false,
     webPreferences: { preload: path.join(__dirname, 'preload.cjs'), nodeIntegration: false, contextIsolation: true, sandbox: true }
   });
@@ -156,11 +158,11 @@ function setupMenu() {
       { type: 'separator' },
       { label: L('Izvezi video…'), accelerator: 'CmdOrCtrl+E', click: () => trigger('export') },
       { label: L('Prikaži poslednji video'), click: () => { if (completedPath) shell.showItemInFolder(completedPath); } },
-      { type: 'separator' }, { role: 'quit', label: L('Zatvori Kajron Atomic Studio') }
+      { type: 'separator' }, { role: 'quit', label: L('Zatvori Kyron Studio') }
     ] },
     { label: L('Uređivanje'), submenu: [{ role: 'undo', label: L('Poništi') }, { role: 'redo', label: L('Ponovi') }, { type: 'separator' }, { role: 'cut', label: L('Iseci') }, { role: 'copy', label: L('Kopiraj') }, { role: 'paste', label: L('Nalepi') }, { role: 'selectAll', label: L('Izaberi sve') }] },
     { label: L('Prikaz'), submenu: [{ role: 'resetZoom', label: L('Stvarna veličina') }, { role: 'zoomIn', label: L('Uvećaj') }, { role: 'zoomOut', label: L('Umanji') }, { role: 'togglefullscreen', label: L('Ceo ekran') }] },
-    { label: L('Pomoć'), submenu: [{ label: L('Kako ubaciti kajron u OBS'), click: () => trigger('guide-open') }, { label: L('O aplikaciji'), click: () => dialog.showMessageBox(win, { message: 'Kajron Atomic Studio ' + app.getVersion(), detail: L('Lokalni generator video-kajrona za OBS. Svi resursi i video-pogon uključeni su u instalaciju. Internet nije potreban.') }) }] }
+    { label: L('Pomoć'), submenu: [{ label: L('Kako ubaciti kajron u OBS'), click: () => trigger('guide-open') }, { label: L('O aplikaciji'), click: () => dialog.showMessageBox(win, { message: 'Kyron Studio ' + app.getVersion(), detail: L('Lokalni generator video-kajrona za OBS. Svi resursi i video-pogon uključeni su u instalaciju. Internet nije potreban.') }) }] }
   ]));
 }
 ipcMain.on('kajron-message', (event, message) => {

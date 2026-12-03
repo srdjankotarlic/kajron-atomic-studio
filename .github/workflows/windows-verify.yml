@@ -5,7 +5,7 @@ on:
       tag:
         description: Release tag to test
         required: true
-        default: v2.0.1
+        default: v2.0.2
 permissions:
   contents: read
 jobs:
@@ -37,7 +37,7 @@ jobs:
           $pkg.main = 'smoke.cjs'
           $pkg | ConvertTo-Json | Set-Content -Encoding utf8 $pkgPath
           $env:KAJRON_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP 'atomic-smoke/report.json'
-          $process = Start-Process -FilePath (Join-Path $payload 'Kajron Atomic Studio.exe') -Wait -PassThru
+          $process = Start-Process -FilePath (Join-Path $payload 'Kyron Studio.exe') -Wait -PassThru
           if (Test-Path $env:KAJRON_SMOKE_REPORT) { Get-Content $env:KAJRON_SMOKE_REPORT }
           if ($process.ExitCode -ne 0) { throw 'Application smoke failed' }
       - name: Test shipped main process, projects, fonts, cancellation and overwrite
@@ -51,7 +51,7 @@ jobs:
           $pkg.main = 'native-check.cjs'
           $pkg | ConvertTo-Json | Set-Content -Encoding utf8 $pkgPath
           $env:KAJRON_SMOKE_REPORT = Join-Path $env:RUNNER_TEMP 'atomic-native/report.json'
-          $process = Start-Process -FilePath (Join-Path $payload 'Kajron Atomic Studio.exe') -Wait -PassThru
+          $process = Start-Process -FilePath (Join-Path $payload 'Kyron Studio.exe') -Wait -PassThru
           if (Test-Path $env:KAJRON_SMOKE_REPORT) { Get-Content $env:KAJRON_SMOKE_REPORT }
           if ($process.ExitCode -ne 0) { throw 'Native integration failed' }
           $report = Get-Content $env:KAJRON_SMOKE_REPORT -Raw | ConvertFrom-Json
@@ -73,15 +73,15 @@ jobs:
           $install = Join-Path $env:LOCALAPPDATA 'Programs/Kajron Atomic Studio'
           $meta = Get-Content (Join-Path $install 'resources/app/package.json') -Raw | ConvertFrom-Json
           if ($meta.main -ne 'main.cjs') { throw 'Installed entry point is incorrect' }
-          if (-not (Test-Path (Join-Path $env:USERPROFILE 'Desktop/Kajron Atomic Studio.lnk'))) { throw 'Desktop shortcut missing' }
+          if (-not (Test-Path (Join-Path $env:USERPROFILE 'Desktop/Kyron Studio.lnk'))) { throw 'Desktop shortcut missing' }
           $kept = Join-Path $install 'user-kept.txt'
           'preserve user file' | Set-Content $kept
           $process = Start-Process -FilePath $setup -ArgumentList '/S' -Wait -PassThru
           if (-not (Test-Path $kept)) { throw 'Reinstallation removed a user file' }
           $process = Start-Process -FilePath (Join-Path $install 'Uninstall.exe') -ArgumentList '/S' -Wait -PassThru
           $deadline = (Get-Date).AddSeconds(30)
-          while ((Test-Path (Join-Path $install 'Kajron Atomic Studio.exe')) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
-          if (Test-Path (Join-Path $install 'Kajron Atomic Studio.exe')) { throw 'Uninstaller did not remove the application' }
+          while ((Test-Path (Join-Path $install 'Kyron Studio.exe')) -and (Get-Date) -lt $deadline) { Start-Sleep -Milliseconds 200 }
+          if (Test-Path (Join-Path $install 'Kyron Studio.exe')) { throw 'Uninstaller did not remove the application' }
           if (-not (Test-Path $kept)) { throw 'Uninstaller removed an unrelated user file' }
       - uses: actions/upload-artifact@v4
         if: always()

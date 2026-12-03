@@ -17,7 +17,7 @@ fixtures=output/'fixtures';fixtures.mkdir()
 logo=Image.new('RGBA',(80,80));ImageDraw.Draw(logo).rectangle((5,5,74,74),fill='red');logo.save(fixtures/'logo.png')
 photo=Image.new('RGB',(80,80),'#24a281');photo.save(fixtures/'photo.jpg');photo.save(fixtures/'photo.webp')
 (fixtures/'broken.png').write_text('not an image')
-s=(ROOT/'desktop/KajronStudio.swift').read_text().replace('Kajron Atomic Studio/Fonts','Kajron Graphics Native Check/Fonts').replace('Kajron Atomic Studio/Graphics','Kajron Graphics Native Check/Graphics').replace('window.title = "Kajron Atomic Studio"','window.title = "Kajron Graphics Check"')
+s=(ROOT/'desktop/KajronStudio.swift').read_text().replace('Kyron Studio/Fonts','Kajron Graphics Native Check/Fonts').replace('Kyron Studio/Graphics','Kajron Graphics Native Check/Graphics').replace('window.title = "Kyron Studio"','window.title = "Kajron Graphics Check"')
 # Replace only the picker responses. Native IPC, import/store/project/export bodies remain real.
 def picker(method,next_method,replace):
  global s

@@ -14,7 +14,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
     var progressBuffer = ""
     var progressPipe: Pipe?
     var errorHandle: FileHandle?
-    var language = UserDefaults.standard.string(forKey: "KajronLanguage") ?? (Locale.preferredLanguages.first?.hasPrefix("sr") == true ? "sr" : "en")
+    var language = UserDefaults.standard.string(forKey: "KajronLanguage") ?? "en"
     lazy var translations: [String: String] = {
         guard let url = Bundle.main.url(forResource: "translations", withExtension: "json"), let data = try? Data(contentsOf: url) else { return [:] }
         return (try? JSONDecoder().decode([String: String].self, from: data)) ?? [:]
@@ -30,7 +30,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         web.navigationDelegate = self
         web.setValue(false, forKey: "drawsBackground")
         window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1340, height: 950), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-        window.title = "Kajron Atomic Studio"
+        window.title = "Kyron Studio"
         window.minSize = NSSize(width: 960, height: 700)
         window.backgroundColor = NSColor(calibratedRed: 0.067, green: 0.075, blue: 0.082, alpha: 1)
         window.contentView = web
@@ -48,9 +48,9 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
         let main = NSMenu()
         let application = NSMenuItem()
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: self.L("O aplikaciji Kajron Atomic Studio"), action: #selector(about), keyEquivalent: "")
+        appMenu.addItem(withTitle: self.L("O aplikaciji Kyron Studio"), action: #selector(about), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: self.L("Zatvori Kajron Atomic Studio"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: self.L("Zatvori Kyron Studio"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         application.submenu = appMenu
         main.addItem(application)
         let file = NSMenuItem(title: self.L("Datoteka"), action: nil, keyEquivalent: "")
@@ -80,7 +80,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
     }
 
     @objc func about() {
-        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "Kajron Atomic Studio", .applicationVersion: (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5"), .credits: NSAttributedString(string: self.L("Lokalni generator video-kajrona za OBS.\nWebM / MOV sa alpha kanalom · MP4 H.264\nObrada radi na ovom Mac-u, bez interneta."))])
+        NSApp.orderFrontStandardAboutPanel(options: [.applicationName: "Kyron Studio", .applicationVersion: (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "1.5"), .credits: NSAttributedString(string: self.L("Lokalni generator video-kajrona za OBS.\nWebM / MOV sa alpha kanalom · MP4 H.264\nObrada radi na ovom Mac-u, bez interneta."))])
     }
     @objc func saveProject() { web.evaluateJavaScript("document.getElementById('save-project').click()", completionHandler: nil) }
     @objc func exportVideo() { web.evaluateJavaScript("document.getElementById('export').click()", completionHandler: nil) }
@@ -211,7 +211,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
     }
     func importFonts() {
         let panel = NSOpenPanel()
-        panel.title = self.L("Dodaj fontove u Kajron Atomic Studio")
+        panel.title = self.L("Dodaj fontove u Kyron Studio")
         panel.allowedContentTypes = ["ttf", "otf", "woff", "woff2"].compactMap { UTType(filenameExtension: $0) }
         panel.allowsMultipleSelection = true
         panel.beginSheetModal(for: window) { response in
@@ -257,7 +257,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
 
     @objc func openProject() {
         let panel = NSOpenPanel()
-        panel.title = self.L("Otvori Kajron Atomic Studio projekat")
+        panel.title = self.L("Otvori Kyron Studio projekat")
         panel.allowedContentTypes = [.json]
         panel.allowsMultipleSelection = false
         panel.beginSheetModal(for: window) { response in
@@ -268,7 +268,7 @@ final class Studio: NSObject, NSApplicationDelegate, WKScriptMessageHandler, WKN
                 let data = try Data(contentsOf: url)
                 let object = try JSONSerialization.jsonObject(with: data)
                 self.send(["type": "projectLoaded", "project": object])
-            } catch { self.send(["type": "notice", "message": self.L("Projekat nije učitan. Izaberi ispravan Kajron Atomic Studio JSON fajl.")]) }
+            } catch { self.send(["type": "notice", "message": self.L("Projekat nije učitan. Izaberi ispravan Kyron Studio JSON fajl.")]) }
         }
     }
     func saveProjectFile(_ body: [String: Any]) {

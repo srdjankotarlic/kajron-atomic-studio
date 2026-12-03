@@ -1,38 +1,25 @@
-# Kajron Atomic Studio
+# Kyron Studio
 
-**Lokalna desktop aplikacija za video-kajrone, pokretne vesti i natpise za OBS.**
+**Napravi pokretni video-kajron ili natpis sa prozirnom pozadinom na Windows i Mac računaru.**
 
-**[Preuzmi instalere](https://srdjankotarlic.github.io/protimer/download/)** · [Već si platio? Otvori instalere](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
+**[Kupi Kyron Studio](https://srdjankotarlic.github.io/protimer/kyron-studio/sr/)** · [English](../README.md)
 
-Na stranici za preuzimanje vidiš trenutne uslove. Dok traje ponuda, jedna uplata od 1 USD preko GitHub Sponsors otključava Kajron Atomic Studio, ProTimer i PPTBridge SK. Plati sa ličnog GitHub naloga i prihvati pozivnicu sa istog naloga.
+Unesi tekst, dodaj logotip ili grafiku klijenta i izvezi video za prenos, ekran ili montažu. Za prozirnost izaberi WebM ili MOV, a za punu pozadinu MP4. Posle instalacije aplikacija radi lokalno.
 
-[English](../README.md) · **Srpski**
+## Kupovina i instalacija
 
-Unesi tekst, podesi font, boje, dimenzije i brzinu, pa izvezi pravi **WebM, MOV ili
-MP4 video**. Ubaci ga u OBS kao **Media Source** i uključi **Loop**. Program radi
-lokalno, bez interneta, naloga, pretplate i vodenog žiga.
+1. Na [stranici za kupovinu](https://srdjankotarlic.github.io/protimer/kyron-studio/sr/) proveri aktuelnu cenu i otvori uputstvo za plaćanje.
+2. Prihvati pozivnicu preko istog ličnog GitHub naloga kojim je izvršena uplata.
+3. Otvori preuzimanja sa stranice za kupovinu i izaberi instalater.
 
-U jednom paketu su **engleski i srpski interfejs**. Na vrhu prozora izaberi
-**English / Srpski**. Izbor ostaje sačuvan; promena jezika ne menja tekst kajrona.
+| Računar | Instalater |
+| --- | --- |
+| Windows 10/11 x64 | Pokreni `Kyron-Studio-Windows-Setup.exe` ili raspakuj ceo prenosivi paket i pokreni `Kyron Studio.exe`. |
+| Mac sa Apple Silicon procesorom, macOS 13+ | Raspakuj `Kyron-Studio-macOS.zip` i premesti aplikaciju u Applications. |
 
-## Preuzimanje i instalacija
+Podrazumevani jezik je engleski. Izaberi **Srpski** u meniju za jezik. Izbor ostaje sačuvan, a tekst kajrona ostaje onakav kakav si uneo.
 
-Otvori [zvaničnu stranicu za preuzimanje](https://srdjankotarlic.github.io/protimer/download/) i prati uputstvo za Kajron Studio.
-Zeleno GitHub dugme **Code** preuzima izvorni kod, a ne instalacioni program.
-
-| Računar | Fajl | Instalacija |
-| --- | --- | --- |
-| Windows 10/11, 64-bit Intel/AMD | [**Preuzmi za Windows (.exe)**](https://srdjankotarlic.github.io/protimer/download/) | Pokreni instalater. Pravi prečice na Desktopu i u Start meniju. Ne traži administratorska prava. |
-| Windows bez instalacije | [Portable ZIP](https://srdjankotarlic.github.io/protimer/download/) | Raspakuj **ceo** folder i pokreni `Kajron Atomic Studio.exe`. Prenosi sve njegove fajlove zajedno. |
-| Mac sa Apple Silicon procesorom, macOS 13+ | [**Preuzmi za Mac (.zip)**](https://srdjankotarlic.github.io/protimer/download/) | Raspakuj aplikaciju i premesti je u Applications. Ovaj paket nije za Intel Mac. |
-
-Video-pogon je uključen. Korisniku nisu potrebni FFmpeg, Node, Python niti druge
-alatke za izgradnju. Windows instalater nema izdavački digitalni potpis. Mac ima
-ad-hoc potpis i nije notarizovan, pa sistemske bezbednosne provere mogu da spreče
-pokretanje preuzetog paketa.
-
-Uz izdanje je `SHA256SUMS.txt` za proveru preuzetih fajlova. Arhiva
-**Encoder-Sources** sadrži izvorni kod video-pogona; nije potrebna za korišćenje.
+Video-pogon je uključen. Proveri preuzete fajlove preko `SHA256SUMS.txt`. Windows instalater nema izdavački digitalni potpis, a Mac aplikacija nije notarizovana.
 
 ## Napravi kajron
 

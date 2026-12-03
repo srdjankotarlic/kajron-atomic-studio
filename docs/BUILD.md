@@ -1,4 +1,4 @@
-# Building Kajron Atomic Studio 2.0
+# Building Kyron Studio 2.0
 
 End users should download the ready-made release. These instructions are for developers.
 No private credentials or service accounts are needed to build.
@@ -37,7 +37,7 @@ Build logs record the full configure commands. No source patches are applied.
 ```sh
 python3 desktop/build.py --output outputs/macos \
   --ffmpeg /tmp/kajron-atomic-encoder/macos/bin/ffmpeg
-codesign --verify --deep --strict 'outputs/macos/Kajron Atomic Studio.app'
+codesign --verify --deep --strict 'outputs/macos/Kyron Studio.app'
 ```
 
 Build on Apple Silicon. Release 1.5 targets macOS 13 or newer. The builder checks
@@ -96,7 +96,7 @@ stubbed; the shipped renderer, IPC, image storage and encoder remain real.
 For a Mac test profile, build the app, then run:
 
 ```sh
-python3 tests/mac_graphics.py --app 'outputs/macos/Kajron Atomic Studio.app' --output qa/mac-graphics
+python3 tests/mac_graphics.py --app 'outputs/macos/Kyron Studio.app' --output qa/mac-graphics
 ```
 
 Open its generated QA app, wait for `report.json`, quit it, then reopen it for

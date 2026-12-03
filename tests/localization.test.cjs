@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '..');
 const dictionary = JSON.parse(fs.readFileSync(path.join(root, 'desktop/translations.json')));
 
-function fixture(storage = {}) {
+function fixture(storage = {}, browserLanguage = 'en-US') {
   const user = { nodeType: 3, data: 'Tekst UŽIVO čćžšđ', parentElement: { closest: () => true } };
   const label = { nodeType: 3, data: ' Sačuvaj projekat ', parentElement: { closest: () => false } };
   const dynamic = { nodeType: 3, data: 'Izvezi WEBM video', parentElement: { closest: () => false } };
@@ -19,7 +19,7 @@ function fixture(storage = {}) {
       return { nextNode() { this.currentNode = nodes[index++]; return !!this.currentNode; } };
     }
   };
-  const context = { window: {}, document, navigator: { language: 'en-US' }, Node: { TEXT_NODE: 3 }, NodeFilter: { SHOW_TEXT: 4 }, localStorage: { getItem: key => storage[key] || null, setItem: (key, value) => { storage[key] = value; } }, MutationObserver: class { observe() {} } };
+  const context = { window: {}, document, navigator: { language: browserLanguage }, Node: { TEXT_NODE: 3 }, NodeFilter: { SHOW_TEXT: 4 }, localStorage: { getItem: key => storage[key] || null, setItem: (key, value) => { storage[key] = value; } }, MutationObserver: class { observe() {} } };
   const code = fs.readFileSync(path.join(root, 'desktop/i18n.js'), 'utf8').replace('TRANSLATIONS_JSON', JSON.stringify(dictionary));
   vm.runInNewContext(code, context);
   return { api: context.window.KajronI18n, label, dynamic, user, document, storage };
@@ -45,10 +45,10 @@ test('language switch translates UI and dynamic labels without changing user tex
   assert.equal(f.api.translate('1 dodatih fontova · TTF'), '1 imported font · TTF');
 });
 
-test('language choice persists, and existing Serbian projects keep Serbian by default', () => {
+test('language choice persists, and English is the default regardless of OS language or existing projects', () => {
   assert.equal(fixture({ 'kajron-atomic-language': 'sr' }).api.language, 'sr');
   assert.equal(fixture({ 'kajron-atomic-language': 'en', 'kajron-studio-project-v1': '{}' }).api.language, 'en');
-  assert.equal(fixture({ 'kajron-studio-project-v1': '{}' }).api.language, 'sr');
+  assert.equal(fixture({ 'kajron-studio-project-v1': '{}' }, 'sr-RS').api.language, 'en');
 });
 
 test('new progress text is translated after the renderer replaces an existing value', () => {

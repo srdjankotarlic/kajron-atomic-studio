@@ -1,6 +1,6 @@
 # Third party software / Biblioteke drugih autora
 
-The Kajron Atomic Studio application sources are MIT licensed. The desktop app
+The Kyron Studio application sources are MIT licensed. The desktop app
 executes a separate FFmpeg process; it does not link FFmpeg into the application.
 Bundled third party components retain their own licenses and copyrights.
 

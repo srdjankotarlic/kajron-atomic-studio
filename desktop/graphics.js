@@ -261,7 +261,7 @@ function drawPresetSamples(){
   for(const item of STUDIO_DESIGNS){
     const canvas=document.querySelector(`[data-preset="${item.id}"] canvas`);if(!canvas)continue;
     canvas.width=640;canvas.height=100;
-    const s=sanitize({...defaults,...item.settings,text:'Kajron Atomic Studio',resolution:'custom',customWidth:640,customHeight:360,position:'top',margin:0,barHeight:100,fontSize:36,motion:'static',graphics:[]});
+    const s=sanitize({...defaults,...item.settings,text:'Kyron Studio',resolution:'custom',customWidth:640,customHeight:360,position:'top',margin:0,barHeight:100,fontSize:36,motion:'static',graphics:[]});
     const g=calc(s),c=canvas.getContext('2d');paintBase(c,s,g,true);paintText(c,s,g,0,true);paintForeground(c,s,g,true);
   }
 }

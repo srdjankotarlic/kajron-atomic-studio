@@ -20,7 +20,7 @@ def dependencies(binary):
     return [line.strip().split(' (compatibility')[0] for line in run('otool', '-L', binary).splitlines()[1:] if ' (compatibility' in line]
 
 def build(destination, ffmpeg):
-    app = destination / 'Kajron Atomic Studio.app'
+    app = destination / 'Kyron Studio.app'
     if app.exists():
         raise SystemExit(f'Build destination exists: {app}. Choose a fresh output directory.')
     contents = app / 'Contents'
@@ -98,11 +98,11 @@ def build(destination, ffmpeg):
     print('Compiling native macOS application…', flush=True)
     run('swiftc', '-O', '-swift-version', '5', '-target', f'arm64-apple-macos{minimum_version}', '-framework', 'AppKit', '-framework', 'WebKit', ROOT / 'desktop/KajronStudio.swift', '-o', macos / 'KajronAtomicStudio')
     info = {
-        'CFBundleName': 'Kajron Atomic Studio', 'CFBundleDisplayName': 'Kajron Atomic Studio',
+        'CFBundleName': 'Kyron Studio', 'CFBundleDisplayName': 'Kyron Studio',
         'CFBundleIdentifier': 'rs.kajron.studio.local', 'CFBundleExecutable': 'KajronAtomicStudio',
-        'CFBundlePackageType': 'APPL', 'CFBundleShortVersionString': '2.0.1', 'CFBundleVersion': '10',
+        'CFBundlePackageType': 'APPL', 'CFBundleShortVersionString': '2.0.2', 'CFBundleVersion': '11',
         'LSMinimumSystemVersion': minimum_version, 'NSHighResolutionCapable': True, 'CFBundleIconFile': 'AppIcon.icns',
-        'NSPrincipalClass': 'NSApplication', 'NSHumanReadableCopyright': 'Kajron Atomic Studio · Local OBS media generator',
+        'NSPrincipalClass': 'NSApplication', 'NSHumanReadableCopyright': 'Kyron Studio · Local OBS media generator',
     }
     with (contents / 'Info.plist').open('wb') as f:
         plistlib.dump(info, f)
@@ -114,7 +114,7 @@ def build(destination, ffmpeg):
     for name in ['LICENSE', 'THIRD_PARTY_NOTICES.md']:
         shutil.copy2(ROOT / name, notices / name)
     shutil.copy2(ROOT / 'desktop/encoder-sources.json', notices / 'encoder-sources.json')
-    (notices / 'FFmpeg-build.txt').write_text(run(ffmpeg, '-version') + '\nCorresponding source and build instructions: https://github.com/srdjankotarlic/kajron-atomic-studio/releases/tag/v2.0.1\n')
+    (notices / 'FFmpeg-build.txt').write_text(run(ffmpeg, '-version') + '\nCorresponding source and build instructions: https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1\n')
     run('codesign', '--force', '--deep', '--sign', '-', app)
     run('codesign', '--verify', '--deep', '--strict', app)
     # Ensure the bundled engine has no dependency on a Homebrew installation.

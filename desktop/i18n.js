@@ -3,11 +3,7 @@ window.KajronI18n = (() => {
   const dictionary = TRANSLATIONS_JSON;
   let language;
   try { language = localStorage.getItem('kajron-atomic-language'); } catch {}
-  if (!['en', 'sr'].includes(language)) {
-    let legacy = false;
-    try { legacy = !!localStorage.getItem('kajron-studio-project-v1'); } catch {}
-    language = legacy || /^sr\b/i.test(navigator.language) ? 'sr' : 'en';
-  }
+  if (!['en', 'sr'].includes(language)) language = 'en';
   const originals = new WeakMap();
   let sendNative = null;
   function translate(text) {
