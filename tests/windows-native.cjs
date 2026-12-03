@@ -8,7 +8,6 @@ const assert = require('node:assert/strict');
 const reportPath = process.env.KAJRON_SMOKE_REPORT || path.join(os.tmpdir(),'atomic-native-report.json');
 const output = path.dirname(reportPath);
 const profile = path.join(os.tmpdir(),'atomic-native-'+process.pid);
-app.setPath('userData',profile);
 let nextSave=null, nextOpen=[], win, timer;
 const report={platform:process.platform,electron:process.versions.electron,checks:[],exports:[]};
 const delay = ms => new Promise(resolve=>setTimeout(resolve,ms));
@@ -39,12 +38,17 @@ dialog.showOpenDialog=async()=>{
 dialog.showMessageBoxSync=()=>0; // Continue an active export when testing Close.
 shell.showItemInFolder=()=>{report.reveal=true;};
 require('./main.cjs');
+const productionProfile = app.getPath('userData');
+app.setPath('userData', profile);
 app.whenReady().then(async()=>{
   await fs.mkdir(output,{recursive:true});
   timer=setTimeout(()=>finish(new Error('Native suite timed out')),180000);
   await until(()=>{win=BrowserWindow.getAllWindows()[0];return !!win;},'native window');
   await until(async()=>!win.webContents.isLoading()&&await evaluate("typeof window.KajronI18n==='object'&&fontLibraryLoaded"),'renderer startup');
   win.webContents.on('render-process-gone',(_event,details)=>finish(new Error('Renderer exited: '+details.reason)));
+  await check('the renamed app retains the Windows profile directory', async () => {
+    assert.equal(productionProfile, path.join(app.getPath('appData'), 'Kajron Atomic Studio'));
+  });
   await check('language, native menus and preserved user text',async()=>{
     const text=await evaluate('state.text');
     await evaluate("window.KajronI18n.select('sr')");
