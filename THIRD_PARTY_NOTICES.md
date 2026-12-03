@@ -18,7 +18,7 @@ unmodified source archives. Exact URLs and SHA-256 hashes are recorded in
 | [zlib](https://zlib.net/) | 1.3.1 | zlib license |
 
 The **Encoder-Sources** archive beside the installers in
-[Releases](https://github.com/srdjankotarlic/kajron-atomic-studio/releases)
+[the Kajron installer release](https://github.com/protimer-downloads/installers/releases/tag/kajron-v2.0.1)
 contains all four exact source archives, their checksums, the build script,
 configuration commands and license files. No FFmpeg source modifications are
 made. `desktop/build_encoder.py` records the complete configuration used for each
