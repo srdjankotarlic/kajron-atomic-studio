@@ -2,7 +2,7 @@
 
 **Create scrolling video tickers and transparent lower thirds on Windows and Mac.**
 
-**[Get Kyron Studio in the Studio bundle · $5 once](https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691585)** · [Srpski](https://srdjankotarlic.github.io/protimer/kyron-studio/sr/) · [Serbian documentation](docs/README.sr.md)
+**[Get Kyron Studio · $4 once](https://github.com/sponsors/srdjankotarlic/sponsorships?tier_id=691590)** · [Srpski](https://srdjankotarlic.github.io/protimer/kyron-studio/sr/) · [Serbian documentation](docs/README.sr.md)
 
 Type your text, add a logo or client artwork, and export a looping video for a live show, venue screen or edit. Choose WebM or MOV for transparency and MP4 for an opaque overlay. Rendering runs offline after installation.
 
